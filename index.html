@@ -1,0 +1,158 @@
+Replace your `title`, heading, terminal text, lines array, comments array, final question, and success screen with the following:
+
+```javascript
+// PAGE TITLE
+<title>Leadership Decision Analyzer</title>
+
+// HEADING
+<h1>Leadership Decision Analyzer 🚀</h1>
+
+// TERMINAL START MESSAGE
+System Ready...
+Click Start to Analyze Leadership Recommendation.
+```
+
+```javascript
+const lines = [
+"Initializing Leadership Analysis...",
+"Connecting to Seventh Sense Talent Solution...",
+
+"Leader Identified: Vikas Sir 👨‍💼",
+"Department: Operations & Leadership",
+
+"Analyzing Team Performance...",
+"Reviewing Contributions...",
+"Checking Learning & Development Activities...",
+"Evaluating Growth Potential...",
+
+"Processing...",
+"Processing...",
+"Processing...",
+
+"RESULT GENERATED.",
+
+"",
+"Employee Name: Debapriya Nayak",
+"Current Role: HR - Learning & Development",
+
+"",
+"Strengths Detected:",
+"✓ Consistent Performer",
+"✓ Team Player",
+"✓ Fast Learner",
+"✓ Training & Development Focused",
+"✓ Positive Attitude",
+
+"",
+"Experience Review: Completed",
+
+"",
+"System Observation:",
+"Employee has demonstrated commitment, ownership, and a willingness to learn.",
+
+"",
+"Career Growth Potential: HIGH 🚀",
+
+"",
+"Recommendation:",
+"Consider assigning Learning & Development Operations responsibilities.",
+
+"",
+"Final Leadership Review Complete."
+];
+```
+
+```javascript
+const funnyComments = [
+"Leadership review in progress 😄",
+"Analyzing potential 🚀",
+"Decision pending approval 📋",
+"Growth opportunity detected 📈",
+"System strongly recommends YES ✅",
+"Future leader under evaluation 🌟"
+];
+```
+
+Replace the final question block with:
+
+```javascript
+terminal.innerHTML += `
+<br><br>
+<b>Final Leadership Decision:</b><br><br>
+
+Vikas Sir, should Debapriya be given an opportunity in L&D Operations? 🚀
+
+<br><br>
+
+<button id="yes">YES ✅</button>
+<button id="no">LET ME THINK 🤔</button>
+`;
+```
+
+Replace the YES button action with:
+
+```javascript
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+
+<div style="padding:60px 20px;">
+
+<h1 style="color:#d6336c;">
+🎉 Recommendation Approved 🎉
+</h1>
+
+<h2>
+Learning & Development Operations Opportunity Granted 🚀
+</h2>
+
+<div style="
+background:white;
+padding:30px;
+max-width:900px;
+margin:30px auto;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.15);
+line-height:1.8;
+font-size:18px;
+color:#444;
+text-align:left;
+">
+
+<h2 style="text-align:center;color:#d6336c;">
+A Note of Appreciation
+</h2>
+
+<p>
+Dear Vikas Sir,
+</p>
+
+<p>
+This page was created with a touch of humor, but the appreciation behind it is completely genuine.
+</p>
+
+<p>
+Thank you for your leadership, guidance, and continuous support. Your ability to encourage learning, provide direction, and create opportunities for growth has made a meaningful impact on the team. Your professionalism, decision-making, and commitment to developing people are qualities that inspire those who work with you.
+</p>
+
+<p>
+I am grateful for the trust, mentorship, and learning opportunities I have received under your leadership. Whatever growth I achieve in my professional journey will always carry lessons learned from your guidance.
+</p>
+
+<p>
+Thank you for being an exceptional leader and mentor. Wishing you continued success, good health, and many more achievements ahead.
+</p>
+
+<p style="margin-top:30px;">
+With Respect,<br>
+<b>Debapriya Nayak</b>
+</p>
+
+</div>
+
+</div>
+
+`;
+
+};
+```
