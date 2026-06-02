@@ -1,123 +1,269 @@
-Replace your `title`, heading, terminal text, lines array, comments array, final question, and success screen with the following:
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leadership Algorithm</title>
 
-```javascript
-// PAGE TITLE
-<title>Leadership Decision Analyzer</title>
+<style>
 
-// HEADING
-<h1>Leadership Decision Analyzer 🚀</h1>
+body{
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffd1dc);
+font-family:monospace;
+text-align:center;
+padding-top:80px;
+}
 
-// TERMINAL START MESSAGE
-System Ready...
-Click Start to Analyze Leadership Recommendation.
-```
+h1{
+font-size:38px;
+color:#d6336c;
+}
 
-```javascript
-const lines = [
-"Initializing Leadership Analysis...",
-"Connecting to Seventh Sense Talent Solution...",
-
-"Leader Identified: Vikas Sir 👨‍💼",
-"Department: Operations & Leadership",
-
-"Analyzing Team Performance...",
-"Reviewing Contributions...",
-"Checking Learning & Development Activities...",
-"Evaluating Growth Potential...",
-
-"Processing...",
-"Processing...",
-"Processing...",
-
-"RESULT GENERATED.",
-
-"",
-"Employee Name: Debapriya Nayak",
-"Current Role: HR - Learning & Development",
-
-"",
-"Strengths Detected:",
-"✓ Consistent Performer",
-"✓ Team Player",
-"✓ Fast Learner",
-"✓ Training & Development Focused",
-"✓ Positive Attitude",
-
-"",
-"Experience Review: Completed",
-
-"",
-"System Observation:",
-"Employee has demonstrated commitment, ownership, and a willingness to learn.",
-
-"",
-"Career Growth Potential: HIGH 🚀",
-
-"",
-"Recommendation:",
-"Consider assigning Learning & Development Operations responsibilities.",
-
-"",
-"Final Leadership Review Complete."
-];
-```
-
-```javascript
-const funnyComments = [
-"Leadership review in progress 😄",
-"Analyzing potential 🚀",
-"Decision pending approval 📋",
-"Growth opportunity detected 📈",
-"System strongly recommends YES ✅",
-"Future leader under evaluation 🌟"
-];
-```
-
-Replace the final question block with:
-
-```javascript
-terminal.innerHTML += `
-<br><br>
-<b>Final Leadership Decision:</b><br><br>
-
-Vikas Sir, should Debapriya be given an opportunity in L&D Operations? 🚀
-
-<br><br>
-
-<button id="yes">YES ✅</button>
-<button id="no">LET ME THINK 🤔</button>
-`;
-```
-
-Replace the YES button action with:
-
-```javascript
-document.getElementById("yes").onclick=function(){
-
-document.body.innerHTML=`
-
-<div style="padding:60px 20px;">
-
-<h1 style="color:#d6336c;">
-🎉 Recommendation Approved 🎉
-</h1>
-
-<h2>
-Learning & Development Operations Opportunity Granted 🚀
-</h2>
-
-<div style="
+#terminal{
+width:70%;
+margin:auto;
 background:white;
-padding:30px;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+font-size:18px;
+text-align:left;
+min-height:200px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#start{
+background:#ff4d6d;
+color:white;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#888;
+color:white;
+}
+
+#comment{
+margin-top:20px;
+font-size:20px;
+color:#444;
+font-weight:bold;
+}
+
+.appreciation-box{
 max-width:900px;
 margin:30px auto;
+background:white;
+padding:30px;
 border-radius:15px;
 box-shadow:0 0 15px rgba(0,0,0,0.15);
 line-height:1.8;
 font-size:18px;
-color:#444;
 text-align:left;
-">
+color:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Leadership Algorithm 🚀</h1>
+
+<div id="terminal">
+System Ready...
+<br>
+Click Start to Analyze Vikas Sir.
+</div>
+
+<button id="start">Run Analysis</button>
+
+<div id="comment"></div>
+
+<script>
+
+const terminal = document.getElementById("terminal");
+const startBtn = document.getElementById("start");
+
+const lines = [
+
+"Initializing Leadership Algorithm...",
+
+"Scanning Vikas Sir's Leadership Style...",
+
+"Mentorship Level Detected: Exceptional 🌟",
+
+"Team Support Index: Extremely High",
+
+"Decision Making Ability: Outstanding",
+
+"Employee Growth Focus: 100%",
+
+"Analyzing Team Development Records...",
+
+"Reviewing Learning & Development Activities...",
+
+"Calculating Career Opportunity Probability...",
+
+"Processing...",
+
+"Processing...",
+
+"RESULT FOUND.",
+
+"",
+
+"Leadership Analysis:",
+
+"Vikas Sir ⭐",
+
+"",
+
+"Leadership Rating: 100/100",
+
+"Team Trust Score: 100%",
+
+"Growth Mindset Score: 100%",
+
+"",
+
+"Employee Under Review:",
+
+"Debapriya Nayak",
+
+"",
+
+"Strengths Identified:",
+
+"✓ Consistent Performer",
+
+"✓ Fast Learner",
+
+"✓ Team Player",
+
+"✓ Training & Development Focused",
+
+"✓ Positive Attitude",
+
+"",
+
+"Career Growth Potential: HIGH 🚀",
+
+"",
+
+"System Recommendation:",
+
+"Consider Debapriya for L&D Operations.",
+
+"",
+
+"Final Leadership Review Complete."
+];
+
+let i = 0;
+
+startBtn.onclick = function(){
+
+startBtn.style.display="none";
+
+const interval = setInterval(function(){
+
+if(i < lines.length){
+
+terminal.innerHTML += "<br>"+lines[i];
+i++;
+
+}else{
+
+clearInterval(interval);
+
+terminal.innerHTML += `
+<br><br>
+
+<b>Final Leadership Decision:</b>
+
+<br><br>
+
+Vikas Sir, should Debapriya get an opportunity in L&D Operations? 🚀
+
+<br><br>
+
+<button id="yes">YES 🚀</button>
+<button id="no">LET ME THINK 🤔</button>
+
+`;
+
+setupButtons();
+
+}
+
+},800);
+
+};
+
+const funnyComments = [
+
+"Nice try Sir 😏",
+
+"Leadership review in progress 🚀",
+
+"System says: Press YES 😂",
+
+"Algorithm strongly recommends YES 🤖",
+
+"Growth opportunity detected 📈",
+
+"Future L&D Operations candidate found 🌟"
+
+];
+
+let commentIndex = 0;
+
+function setupButtons(){
+
+const noBtn = document.getElementById("no");
+const comment = document.getElementById("comment");
+
+noBtn.addEventListener("mouseover",function(){
+
+const x=Math.random()*(window.innerWidth-180);
+const y=Math.random()*(window.innerHeight-100);
+
+noBtn.style.position="absolute";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+comment.innerText =
+funnyComments[commentIndex % funnyComments.length];
+
+commentIndex++;
+
+});
+
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+
+<h1 style="color:#d6336c">
+Leadership Recommendation Approved 🚀
+</h1>
+
+<h2>
+Debapriya → L&D Operations
+</h2>
+
+<div class="appreciation-box">
 
 <h2 style="text-align:center;color:#d6336c;">
 A Note of Appreciation
@@ -128,11 +274,15 @@ Dear Vikas Sir,
 </p>
 
 <p>
-This page was created with a touch of humor, but the appreciation behind it is completely genuine.
+This algorithm may have been created for a little fun, but the appreciation behind it is completely genuine.
 </p>
 
 <p>
-Thank you for your leadership, guidance, and continuous support. Your ability to encourage learning, provide direction, and create opportunities for growth has made a meaningful impact on the team. Your professionalism, decision-making, and commitment to developing people are qualities that inspire those who work with you.
+Thank you for your leadership, guidance, and continuous support. Your ability to encourage learning, provide direction, and create opportunities for growth has made a meaningful impact on the team.
+</p>
+
+<p>
+Your professionalism, decision-making, and commitment to developing people are qualities that inspire those who work with you every day.
 </p>
 
 <p>
@@ -140,19 +290,28 @@ I am grateful for the trust, mentorship, and learning opportunities I have recei
 </p>
 
 <p>
-Thank you for being an exceptional leader and mentor. Wishing you continued success, good health, and many more achievements ahead.
+Thank you for being an exceptional leader and mentor. Wishing you continued success, happiness, and many more achievements ahead.
 </p>
 
-<p style="margin-top:30px;">
+<p>
+I also hope to continue learning under your guidance and, when the opportunity arises, contribute further through Learning & Development Operations.
+</p>
+
+<p style="margin-top:25px;">
 With Respect,<br>
 <b>Debapriya Nayak</b>
 </p>
 
 </div>
 
-</div>
-
 `;
 
 };
+
+}
+
+</script>
+
+</body>
+</html>
 ```
